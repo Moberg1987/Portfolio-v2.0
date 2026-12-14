@@ -427,10 +427,10 @@ footer h3 { max-width: 720px; margin-inline: auto; }
   .slanguage-overview .features { grid-template-columns: 1fr; gap: 20px; }
 }
 @media (max-width: 600px) {
-  .slanguage-overview { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .slanguage-overview { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .slanguage-overview .section-head { justify-items: center; text-align: center; }
   .slanguage-overview .tags { justify-content: center; }
-  .slanguage-hand { display: none; }
+  .slanguage-hand { width: min(100%, 410px); justify-self: center; }
   .slanguage .app-logo, .task-tracker .app-logo { width: 48px; height: 48px; }
   .slanguage-overview h2, .task-tracker h2 { font-size: 40px; line-height: 40px; letter-spacing: -2px; }
   .slanguage .section-head p, .task-tracker .section-head p, .gallery-description { font-size: 18px; line-height: 24px; }
