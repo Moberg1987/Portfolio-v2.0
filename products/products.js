@@ -217,132 +217,134 @@ function cycle(root, render, pauseOnInteraction = true) {
   };
 }
 
-const tabsRoot = document.querySelector('[data-tabs]');
-const tabList = tabsRoot.querySelector('.tabs');
-const tabs = [...tabList.querySelectorAll('[role="tab"]')];
-const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-let tabIndex = 0;
+document.querySelectorAll('[data-tabs]').forEach(tabsRoot => {
+  const tabList = tabsRoot.querySelector('.tabs');
+  const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  let tabIndex = 0;
 
-function selectTab(index, scrollIntoView = false) {
-  if (index !== tabIndex) panels[index].classList.add('tab-enter');
-  tabIndex = index;
-  tabs.forEach((tab, position) => {
-    const selected = position === index;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    tab.style.setProperty('--progress', '0%');
-    panels[position].hidden = !selected;
-  });
-  if (scrollIntoView && tabList.scrollWidth > tabList.clientWidth) {
-    const tab = tabs[index];
-    const offset = tab.getBoundingClientRect().left - tabList.getBoundingClientRect().left;
-    const delta = offset < 0 ? offset : Math.max(0, offset + tab.offsetWidth - tabList.clientWidth);
-    if (delta) tabList.scrollBy({ left: delta });
+  function selectTab(index, scrollIntoView = false) {
+    if (index !== tabIndex) panels[index].classList.add('tab-enter');
+    tabIndex = index;
+    tabs.forEach((tab, position) => {
+      const selected = position === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      tab.style.setProperty('--progress', '0%');
+      panels[position].hidden = !selected;
+    });
+    if (scrollIntoView && tabList.scrollWidth > tabList.clientWidth) {
+      const tab = tabs[index];
+      const offset = tab.getBoundingClientRect().left - tabList.getBoundingClientRect().left;
+      const delta = offset < 0 ? offset : Math.max(0, offset + tab.offsetWidth - tabList.clientWidth);
+      if (delta) tabList.scrollBy({ left: delta });
+    }
   }
-}
-const resetTabs = cycle(tabsRoot, (advance, progress) => {
-  if (advance) {
-    const previousTab = tabs[tabIndex];
-    selectTab((tabIndex + 1) % tabs.length, true);
-    if (document.activeElement === previousTab) tabs[tabIndex].focus({ preventScroll: true });
-  }
-  tabs[tabIndex].style.setProperty('--progress', progress + '%');
-}, false);
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => { selectTab(index); resetTabs(); });
-  tab.addEventListener('keydown', event => {
-    let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-    if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = tabs.length - 1;
-    if (next === undefined) return;
-    event.preventDefault();
-    selectTab(next, true);
-    resetTabs();
-    tabs[next].focus({ preventScroll: true });
+  const resetTabs = cycle(tabsRoot, (advance, progress) => {
+    if (advance) {
+      const previousTab = tabs[tabIndex];
+      selectTab((tabIndex + 1) % tabs.length, true);
+      if (document.activeElement === previousTab) tabs[tabIndex].focus({ preventScroll: true });
+    }
+    tabs[tabIndex].style.setProperty('--progress', progress + '%');
+  }, false);
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => { selectTab(index); resetTabs(); });
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next === undefined) return;
+      event.preventDefault();
+      selectTab(next, true);
+      resetTabs();
+      tabs[next].focus({ preventScroll: true });
+    });
   });
 });
 
-const gallery = document.querySelector('[data-gallery]');
-const slides = [...gallery.querySelectorAll('[data-slide]')];
-const points = [...gallery.querySelectorAll('[data-point]')];
-const captions = [...gallery.querySelectorAll('.gallery-captions > p')];
-let slideIndex = 1;
-let galleryTimer;
-const slideCount = slides.length;
+document.querySelectorAll('[data-gallery]').forEach(gallery => {
+  const slides = [...gallery.querySelectorAll('[data-slide]')];
+  const points = [...gallery.querySelectorAll('[data-point]')];
+  const captions = [...gallery.querySelectorAll('.gallery-captions > p')];
+  let slideIndex = 1;
+  let galleryTimer;
+  const slideCount = slides.length;
 
-function selectSlide(index) {
-  slideIndex = (index + slideCount) % slideCount;
-  slides.forEach((slide, position) => {
-    const half = Math.floor(slideCount / 2);
-    const offset = (position - slideIndex + slideCount + half) % slideCount - half;
-    const previousOffset = Number(slide.dataset.position);
-    // Recycle slides between the two clipped ends without crossing the viewport.
-    slide.toggleAttribute('data-recycled', Math.abs(previousOffset - offset) > 1);
-    slide.style.setProperty('--offset', offset);
-    slide.dataset.position = offset;
-    slide.inert = Math.abs(offset) > 1;
-    slide.hidden = false;
-    const active = position === slideIndex;
-    points[position].setAttribute('aria-pressed', String(active));
-    captions[position].toggleAttribute('data-current', active);
-    captions[position].inert = !active;
-    captions[position].setAttribute('aria-hidden', String(!active));
-  });
-}
-selectSlide(slideIndex);
-const resetGallery = cycle(gallery, advance => {
-  if (advance) selectSlide(slideIndex + 1);
-});
-
-function moveGalleryTo(index) {
-  const forward = (index - slideIndex + slideCount) % slideCount;
-  if (motionPreference.matches || forward === 0) {
-    selectSlide(index);
-    return;
+  function selectSlide(index) {
+    slideIndex = (index + slideCount) % slideCount;
+    slides.forEach((slide, position) => {
+      const half = Math.floor(slideCount / 2);
+      const offset = (position - slideIndex + slideCount + half) % slideCount - half;
+      const previousOffset = Number(slide.dataset.position);
+      // Recycle slides between the two clipped ends without crossing the viewport.
+      slide.toggleAttribute('data-recycled', Math.abs(previousOffset - offset) > 1);
+      slide.style.setProperty('--offset', offset);
+      slide.dataset.position = offset;
+      slide.inert = Math.abs(offset) > 1;
+      slide.hidden = false;
+      const active = position === slideIndex;
+      points[position].setAttribute('aria-pressed', String(active));
+      captions[position]?.toggleAttribute('data-current', active);
+      if (captions[position]) captions[position].inert = !active;
+      captions[position]?.setAttribute('aria-hidden', String(!active));
+    });
   }
-  selectSlide(slideIndex + (forward <= slideCount / 2 ? 1 : -1));
-  if (slideIndex !== index) galleryTimer = setTimeout(() => moveGalleryTo(index), 420);
-}
+  selectSlide(slideIndex);
+  const resetGallery = cycle(gallery, advance => {
+    if (advance) selectSlide(slideIndex + 1);
+  });
 
-[...slides, ...points].forEach(button => {
-  button.addEventListener('click', () => {
+  function moveGalleryTo(index) {
+    const forward = (index - slideIndex + slideCount) % slideCount;
+    if (motionPreference.matches || forward === 0) {
+      selectSlide(index);
+      return;
+    }
+    selectSlide(slideIndex + (forward <= slideCount / 2 ? 1 : -1));
+    if (slideIndex !== index) galleryTimer = setTimeout(() => moveGalleryTo(index), 420);
+  }
+
+  [...slides, ...points].forEach(button => {
+    button.addEventListener('click', () => {
+      clearTimeout(galleryTimer);
+      resetGallery();
+      moveGalleryTo(Number(button.dataset.slide ?? button.dataset.point));
+    });
+  });
+
+  let galleryGesture;
+  let suppressGalleryClick = false;
+  gallery.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressGalleryClick = false;
+    galleryGesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    resetGallery();
+  });
+  gallery.addEventListener('pointerup', event => {
+    if (galleryGesture?.id !== event.pointerId) return;
+    const dx = event.clientX - galleryGesture.x;
+    const dy = event.clientY - galleryGesture.y;
+    galleryGesture = undefined;
+    if (Math.abs(dx) < 36 || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+    suppressGalleryClick = true;
     clearTimeout(galleryTimer);
     resetGallery();
-    moveGalleryTo(Number(button.dataset.slide ?? button.dataset.point));
+    selectSlide(slideIndex + (dx < 0 ? 1 : -1));
   });
+  gallery.addEventListener('pointercancel', event => {
+    if (galleryGesture?.id === event.pointerId) galleryGesture = undefined;
+  });
+  gallery.addEventListener('dragstart', event => event.preventDefault());
+  gallery.addEventListener('click', event => {
+    if (!suppressGalleryClick || event.detail === 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressGalleryClick = false;
+  }, true);
 });
-
-let galleryGesture;
-let suppressGalleryClick = false;
-gallery.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  suppressGalleryClick = false;
-  galleryGesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
-  resetGallery();
-});
-gallery.addEventListener('pointerup', event => {
-  if (galleryGesture?.id !== event.pointerId) return;
-  const dx = event.clientX - galleryGesture.x;
-  const dy = event.clientY - galleryGesture.y;
-  galleryGesture = undefined;
-  if (Math.abs(dx) < 36 || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
-  suppressGalleryClick = true;
-  clearTimeout(galleryTimer);
-  resetGallery();
-  selectSlide(slideIndex + (dx < 0 ? 1 : -1));
-});
-gallery.addEventListener('pointercancel', event => {
-  if (galleryGesture?.id === event.pointerId) galleryGesture = undefined;
-});
-gallery.addEventListener('dragstart', event => event.preventDefault());
-gallery.addEventListener('click', event => {
-  if (!suppressGalleryClick || event.detail === 0) return;
-  event.preventDefault();
-  event.stopPropagation();
-  suppressGalleryClick = false;
-}, true);
 
 const video = document.querySelector('.screencast video');
 function showVideoFallback() {

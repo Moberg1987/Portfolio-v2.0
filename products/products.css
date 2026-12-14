@@ -394,3 +394,55 @@ footer h3 { max-width: 720px; margin-inline: auto; }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }
 }
+
+
+/* Product sections reuse the existing feature, gallery and tab components. */
+.slanguage-overview { max-width: none; grid-template-columns: minmax(0, 691fr) minmax(0, 497fr); gap: 28px; align-items: start; }
+.slanguage-overview .section-head { padding-left: min(7.16vw, 103px); }
+.slanguage-overview h2 { white-space: normal; font-size: 40px; line-height: 1; }
+.slanguage-overview .features { gap: 24px; margin-top: 16px; }
+.slanguage-overview .features img { flex-basis: 16px; width: 16px; height: 16px; margin-top: 3px; }
+.slanguage-hand { position: relative; width: 100%; aspect-ratio: 497 / 657; overflow: hidden; }
+.slanguage-hand img { position: absolute; top: 0; left: 0; width: 146.48%; max-width: none; height: auto; mask: url(media/slanguage-hand-mask.svg) left top / 68.27% 75.41% no-repeat; }
+.slanguage-gallery { margin-top: 40px; }
+.gallery-description { max-width: 873px; margin: 24px auto 0; }
+.slanguage-gallery .gallery-stage { max-width: 999px; margin-top: 40px; }
+.slanguage-gallery .gallery-stage button { aspect-ratio: 355 / 706; }
+.slanguage-gallery .gallery-stage button img { top: -9.99%; left: -17.1%; width: 134.19%; height: 119.99%; }
+.task-tracker .section-head { max-width: 891px; margin-inline: auto; }
+.task-tracker .section-head p { max-width: 796px; }
+.task-tracker .pypr-demo { margin-top: 40px; }
+.task-tracker .tab-panel { border-radius: 8px; }
+.header nav { gap: clamp(12px, 1.4vw, 24px); }
+@media (min-width: 981px) and (max-width: 1240px) {
+  .header-inner { width: calc(100% - 32px); gap: 12px; }
+  .header nav { gap: 12px; font-size: 14px; }
+  .header-contacts { gap: 8px; }
+
+  .back { padding-inline: 12px; }
+}
+@media (max-width: 980px) {
+  .header nav { gap: 24px; }
+  .slanguage-overview .section-head { padding-left: 0; }
+  .slanguage-overview .features { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 600px) {
+  .slanguage-overview { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .slanguage-overview .section-head { justify-items: center; text-align: center; }
+  .slanguage-overview .tags { justify-content: center; }
+  .slanguage-hand { display: none; }
+  .slanguage .app-logo, .task-tracker .app-logo { width: 48px; height: 48px; }
+  .slanguage-overview h2, .task-tracker h2 { font-size: 40px; line-height: 40px; letter-spacing: -2px; }
+  .slanguage .section-head p, .task-tracker .section-head p, .gallery-description { font-size: 18px; line-height: 24px; }
+  .slanguage-overview .features { justify-self: stretch; margin-top: 0; gap: 24px; text-align: left; }
+  .slanguage-overview .features li { gap: 16px; }
+  .slanguage, .task-tracker { width: calc(100% - 32px); }
+  .slanguage-gallery { margin-top: 48px; overflow: visible; }
+  .slanguage-gallery h3 { font-size: 32px; line-height: 40px; letter-spacing: -1px; }
+  .slanguage-gallery .gallery-description { grid-row: 2; }
+  .slanguage-gallery .gallery-stage { grid-row: 3; width: calc(100% + 32px); margin-inline: -16px; margin-top: 24px; height: min(485px, 129.34vw); }
+  .slanguage-gallery .gallery-stage button { width: min(244px, 65.07vw); }
+  .slanguage-gallery .gallery-points { grid-row: 4; margin-top: 24px; }
+  .task-tracker .pypr-demo { margin-top: 24px; }
+  .task-tracker .tabs button { flex: 0 0 199px; }
+}

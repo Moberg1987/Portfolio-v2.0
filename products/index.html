@@ -11,8 +11,8 @@
       document.documentElement.classList.add('motion');
     }
   </script>
-  <link rel="stylesheet" href="products.css?v=36">
-  <script src="products.js?v=35" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <link rel="stylesheet" href="products.css?v=20261214">
+  <script src="products.js?v=20261214" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
   <header class="header">
@@ -25,7 +25,9 @@
           <a href="#chicken-timer"><span class="timer-logo" aria-hidden="true"><img src="media/cee9e.png" alt=""><img src="media/26b8a.png" alt=""></span>Chicken Timer</a>
           <a href="#ai-sorter"><span class="sorter-logo"><img src="media/3f40c.png" alt=""></span>AI Sorter</a>
           <a href="#pypr"><img src="media/3103f.png" alt="">Pypr</a>
-          <a href="#dark-melancholy"><img src="media/0ec46.png" alt="">Темная меланхолия</a>
+          <a href="#dark-melancholy"><img src="media/0ec46.png" alt="">Плейер</a>
+          <a href="#slanguage"><img src="media/slanguage-nav.svg" alt="">Slanguage</a>
+          <a href="#task-tracker"><img src="media/task-tracker-nav.svg" alt="">Таск-трекер</a>
         </nav>
         <div class="header-contacts"><a href="mailto:anton.barbarov@yandex.ru">E-mail</a><a href="https://t.me/moberg_87">Telegram</a></div>
       </div>
@@ -39,7 +41,7 @@
           <img alt="" src="media/124ea.svg"><img alt="" src="media/87e98.svg"><img alt="" src="media/c169e.svg">
         </div>
         <h1><span>Придумал.</span> <span>Спроектировал.</span> <span>Собрал.</span></h1>
-        <p><span>Месяц посвятил практической работе с ИИ-инструментами:</span> <span>тестировал разные подходы, собирал решения и доводил</span> <span>их до рабочего состояния. Итогом стали 6 готовых продуктов</span></p>
+        <p><span>Месяц посвятил практической работе с ИИ-инструментами:</span> <span>тестировал разные подходы, собирал решения и доводил</span> <span>их до рабочего состояния. Итогом стали 8 готовых продуктов</span></p>
       </div>
       <div class="phone phone-hero" aria-hidden="true">
         <video data-intro playsinline muted preload="none" disablepictureinpicture data-src="media/hero-phone-intro.mp4"></video>
@@ -198,10 +200,71 @@
       </div>
     </section>
 
+    <section class="bound slanguage" id="slanguage" aria-label="Slanguage">
+      <div class="melancholy slanguage-overview">
+        <div class="section-head reveal">
+          <img class="app-logo" src="media/slanguage-logo.svg" alt="" width="48" height="48" loading="lazy">
+          <h2>Собственный словарь</h2>
+          <ul class="tags"><li>Android</li><li>iOS</li><li>Mobile App</li><li>AI-assisted Development</li></ul>
+          <p>Информационный поток постоянно подкидывает новые слова, и важно не только их фиксировать, но и научиться применять. Идея словаря с функцией тренировки памяти долго оставалась замыслом, а теперь стала реальным приложением.</p>
+          <ul class="features">
+            <li><img src="media/feature-check.svg" alt="" width="16" height="16" loading="lazy">1,5 дня от задумки до реализации</li>
+            <li><img src="media/feature-check.svg" alt="" width="16" height="16" loading="lazy">Быстрое внесение слов в список</li>
+            <li><img src="media/feature-check.svg" alt="" width="16" height="16" loading="lazy">Минималистичный чистый дизайн</li>
+            <li><img src="media/feature-check.svg" alt="" width="16" height="16" loading="lazy">Лёгкий экспорт библиотеки</li>
+            <li><img src="media/feature-check.svg" alt="" width="16" height="16" loading="lazy">Функция тренировки по мере накопления слов</li>
+            <li><img src="media/feature-check.svg" alt="" width="16" height="16" loading="lazy">Удобные поиск, фильтрация и сортировка</li>
+          </ul>
+        </div>
+        <figure class="slanguage-hand reveal">
+          <img src="media/slanguage-hand.webp" alt="Slanguage на смартфоне в руке" width="1618" height="2160" loading="lazy">
+        </figure>
+      </div>
+      <div class="gallery slanguage-gallery reveal" data-gallery>
+        <h3 class="centered">Несколько страниц Slanguage</h3>
+        <p class="gallery-description centered">Страница словаря простая и понятная, никаких дополнительных функций. Система навигации включает добавление слов, страницу списка и тренировки.</p>
+        <div class="gallery-stage">
+          <button type="button" aria-label="Приветствие Slanguage" data-slide="0" data-position="-1"><img src="media/slanguage-welcome.webp" alt="Приветствие Slanguage" width="2080" height="3698" loading="lazy"></button>
+          <button type="button" aria-label="Словарь Slanguage" data-slide="1" data-position="0"><img src="media/slanguage-list.webp" alt="Словарь Slanguage" width="2080" height="3698" loading="lazy"></button>
+          <button type="button" aria-label="Тренировка запоминания" data-slide="2" data-position="1"><img src="media/slanguage-training.webp" alt="Тренировка запоминания" width="2080" height="3698" loading="lazy"></button>
+          <button type="button" aria-label="Карточка слова" data-slide="3" hidden><img src="media/slanguage-word.webp" alt="Карточка слова" width="2080" height="3698" loading="lazy"></button>
+          <button type="button" aria-label="Фильтрация слов" data-slide="4" hidden><img src="media/slanguage-filter.webp" alt="Фильтрация слов" width="2080" height="3698" loading="lazy"></button>
+        </div>
+        <div class="gallery-points" aria-label="Выбрать экран Slanguage">
+          <button type="button" data-point="0" aria-label="Приветствие Slanguage" aria-pressed="false"></button>
+          <button type="button" data-point="1" aria-label="Словарь Slanguage" aria-pressed="true"></button>
+          <button type="button" data-point="2" aria-label="Тренировка запоминания" aria-pressed="false"></button>
+          <button type="button" data-point="3" aria-label="Карточка слова" aria-pressed="false"></button>
+          <button type="button" data-point="4" aria-label="Фильтрация слов" aria-pressed="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bound task-tracker" id="task-tracker" aria-label="Таск-трекер">
+      <div class="section-head centered reveal">
+        <img class="app-logo" src="media/task-tracker-logo.svg" alt="" width="48" height="48" loading="lazy">
+        <h2>Ну и куда же без таск-трекера</h2>
+        <ul class="tags"><li>Windows</li><li>Desktop App</li></ul>
+        <p>Дисциплина и сила воли — вещи ненадёжные: сегодня есть, завтра нет. А задачи копятся каждый месяц: и быстрые, и долгосрочные. Если не держать их под рукой, они точно улетят из головы. Отсюда и ценность простого таск-трекера — пусть идея и банальна. Готовые инструменты часто тянут за собой лишний функционал, который только мешает. А локальное решение остаётся самым спокойным и надёжным вариантом, особенно если интернет нестабилен.</p>
+      </div>
+      <div class="pypr-demo reveal" data-tabs>
+        <div class="tabs" role="tablist" aria-label="Разделы таск-трекера">
+          <button id="tracker-tab-0" type="button" role="tab" aria-controls="tracker-panel-0" aria-selected="true" tabindex="0">Список задач</button>
+          <button id="tracker-tab-1" type="button" role="tab" aria-controls="tracker-panel-1" aria-selected="false" tabindex="-1">Чек-лист</button>
+          <button id="tracker-tab-2" type="button" role="tab" aria-controls="tracker-panel-2" aria-selected="false" tabindex="-1">Доска канбан</button>
+          <button id="tracker-tab-3" type="button" role="tab" aria-controls="tracker-panel-3" aria-selected="false" tabindex="-1">Привычки</button>
+        </div>
+        <div class="tab-panel" id="tracker-panel-0" role="tabpanel" aria-labelledby="tracker-tab-0"><img src="media/task-tracker-list.webp" alt="Таск-трекер: Список задач" width="3030" height="2254" loading="lazy"></div>
+        <div class="tab-panel" id="tracker-panel-1" role="tabpanel" aria-labelledby="tracker-tab-1" hidden><img src="media/task-tracker-checklist.webp" alt="Таск-трекер: Чек-лист" width="3030" height="2254" loading="lazy"></div>
+        <div class="tab-panel" id="tracker-panel-2" role="tabpanel" aria-labelledby="tracker-tab-2" hidden><img src="media/task-tracker-board.webp" alt="Таск-трекер: Доска канбан" width="3030" height="2254" loading="lazy"></div>
+        <div class="tab-panel" id="tracker-panel-3" role="tabpanel" aria-labelledby="tracker-tab-3" hidden><img src="media/task-tracker-habits.webp" alt="Таск-трекер: Привычки" width="3030" height="2254" loading="lazy"></div>
+      </div>
+    </section>
+
     <section class="bound results centered">
       <div class="reveal">
         <h2>Продукты, которые остались со мной</h2>
-        <p>Месяц суперпогружения в AI-инструменты дал 6 реальных помощников, которыми я пользуюсь каждый день. Это не разовый эксперимент: видимо, новый стек уже стал частью моего рабочего ритма. Да, путь был через много итераций и бессонных ночей. Считаю, оно того&nbsp;стоило.</p>
+        <p>Месяц суперпогружения в AI-инструменты дал 8 реальных помощников, которыми я пользуюсь каждый день. Это не разовый эксперимент: видимо, новый стек уже стал частью моего рабочего ритма. Да, путь был через много итераций и бессонных ночей. Считаю, оно того&nbsp;стоило.</p>
       </div>
       <figure class="vinyl reveal">
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/vinyl-still.png"><img src="media/vinyl-loop.gif" width="640" height="640" loading="lazy" alt="Фигурка в шляпе на виниловой пластинке"></picture>
