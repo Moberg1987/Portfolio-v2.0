@@ -33,11 +33,14 @@
   --font-family: "Inter", system-ui, sans-serif;
   --font-heading-family: "Inter", system-ui, sans-serif;
 
-  /* Heading - 1: 48 / 52 / Medium / -2 */
-  --font-h1-size: 48px;
-  --font-h1-line: 52px;
+  /* Heading - 1: 44 / 48 / Medium / -2 */
+  --font-h1-size: 44px;
+  --font-h1-line: 48px;
   --font-h1-weight: 500;
   --font-h1-tracking: -2px;
+  --font-h1-responsive-size: var(--font-h1-size);
+  --font-h1-responsive-line: var(--font-h1-line);
+  --font-h1-responsive-tracking: var(--font-h1-tracking);
 
   /* Heading - 2: 32 / 36 / Medium / -1 */
   --font-h2-size: 32px;
@@ -88,14 +91,37 @@
   --font-mini-tracking: 0;
 }
 
+/* Shared H1 scale for the homepage and every case. */
+@media (max-width: 1439px) {
+  :root {
+    --font-h1-responsive-size: clamp(32px, 4vw, var(--font-h1-size));
+    --font-h1-responsive-line: clamp(36px, 4.4vw, var(--font-h1-line));
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --font-h1-responsive-size: clamp(32px, 5.2vw, var(--font-h1-size));
+    --font-h1-responsive-line: 1.12;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --font-h1-responsive-size: clamp(28px, 8.4vw, var(--font-h2-size));
+    --font-h1-responsive-line: 1.15;
+    --font-h1-responsive-tracking: var(--font-h2-tracking);
+  }
+}
+
 /* ——— Type utilities ——— */
 
 .text-h1 {
   font-family: var(--font-heading-family);
-  font-size: var(--font-h1-size);
-  line-height: var(--font-h1-line);
+  font-size: var(--font-h1-responsive-size);
+  line-height: var(--font-h1-responsive-line);
   font-weight: var(--font-h1-weight);
-  letter-spacing: var(--font-h1-tracking);
+  letter-spacing: var(--font-h1-responsive-tracking);
   color: var(--color-text-primary);
 }
 

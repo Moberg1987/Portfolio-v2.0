@@ -168,6 +168,13 @@ img {
   gap: 40px;
 }
 
+.panel__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
 .js-scroll-top {
   display: inline-block;
   width: fit-content;
@@ -287,7 +294,9 @@ img {
   gap: 24px;
 }
 
-.hero__name {
+.hero__name,
+.hero__specialization,
+.panel__name {
   margin: 0;
   font-family: var(--font-family);
   font-size: var(--font-h4-size);
@@ -300,20 +309,30 @@ img {
 .hero__title {
   margin: 0;
   max-width: 100%;
-  font-size: var(--font-h1-size);
+  font-size: var(--font-h1-responsive-size);
   font-weight: var(--font-h1-weight);
-  line-height: var(--font-h1-line);
-  letter-spacing: var(--font-h1-tracking);
+  line-height: var(--font-h1-responsive-line);
+  letter-spacing: var(--font-h1-responsive-tracking);
   overflow-wrap: break-word;
 }
 
+.hero__specialization {
+  color: var(--text-secondary);
+}
+
 .hero__title-primary {
-  white-space: nowrap;
+  white-space: normal;
   color: var(--accent);
 }
 
 .hero__title-muted {
   color: var(--text);
+}
+
+@media (min-width: 1025px) {
+  .hero__title-muted {
+    display: block;
+  }
 }
 
 /* ——— Cases ——— */
@@ -2199,12 +2218,6 @@ img {
     grid-template-columns: var(--col-left) minmax(0, var(--col-center)) var(--col-right);
   }
 
-  .hero__title {
-    font-size: clamp(32px, 4vw, var(--font-h1-size));
-    line-height: clamp(36px, 4.4vw, var(--font-h1-line));
-    letter-spacing: var(--font-h1-tracking);
-  }
-
 }
 
 @media (max-width: 1024px) {
@@ -2345,11 +2358,6 @@ img {
     display: none;
   }
 
-  .hero__title {
-    font-size: clamp(32px, 5.2vw, var(--font-h1-size));
-    line-height: 1.12;
-    letter-spacing: var(--font-h1-tracking);
-  }
 
   .hero__title-primary {
     white-space: normal;
@@ -2521,12 +2529,6 @@ img {
     gap: 12px;
   }
 
-  .hero__title {
-    font-size: clamp(28px, 8.4vw, var(--font-h2-size));
-    line-height: 1.15;
-    letter-spacing: var(--font-h2-tracking);
-  }
-
   .cases {
     gap: 20px;
   }
@@ -2549,13 +2551,6 @@ img {
 
   .case-intro__lead {
     gap: 24px;
-  }
-
-  .case-intro__title {
-    font-size: var(--font-h2-size);
-    font-weight: var(--font-h2-weight);
-    line-height: var(--font-h2-line);
-    letter-spacing: var(--font-h2-tracking);
   }
 
   .case-result-card {
