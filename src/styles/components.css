@@ -162,6 +162,24 @@
   border-color: color-mix(in srgb, var(--color-neutral-bec1c8) 65%, var(--color-neutral-5e6167));
 }
 
+.btn--telegram-contact {
+  gap: 8px;
+}
+
+.btn--telegram-contact:hover {
+  border-color: var(--btn-telegram-hover);
+  color: var(--btn-telegram-hover);
+}
+
+.btn--telegram-contact .btn__icon--hover,
+.btn--telegram-contact:hover .btn__icon--default {
+  display: none;
+}
+
+.btn--telegram-contact:hover .btn__icon--hover {
+  display: block;
+}
+
 .btn--icon {
   width: var(--btn-size);
   padding: 0;

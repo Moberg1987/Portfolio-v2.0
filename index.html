@@ -18,8 +18,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./src/styles/tokens.css?v=20260807-1" />
-    <link rel="stylesheet" href="./src/styles/components.css?v=20260730-7" />
-    <link rel="stylesheet" href="./src/styles/main.css?v=20260811-4" />
+    <link rel="stylesheet" href="./src/styles/components.css?v=20261217-3" />
+    <link rel="stylesheet" href="./src/styles/main.css?v=20261217-2" />
   </head>
   <body>
     <div class="app">
@@ -49,15 +49,18 @@
           </a>
           <nav class="side-nav" aria-label="Разделы">
             <a class="side-nav__link js-nav-link is-active" href="#hero-title">Последние кейсы</a>
-            <a class="side-nav__link js-nav-link" href="#products-title">AI Development</a>
             <a class="side-nav__link js-nav-link" href="#old-cases-title">Ранние кейсы</a>
+            <a class="side-nav__link js-nav-link" href="#technical-stack-title">Технический стек</a>
             <a class="side-nav__link js-nav-link" href="#stack-title">Экспертиза</a>
             <a class="side-nav__link js-nav-link" href="#contact">Контакты</a>
           </nav>
         </div>
-        <a class="btn btn--primary" href="./src/assets/docs/Barbarov-Anton-CV.pdf?v=20261012" target="_blank" rel="noopener noreferrer">
+        <div class="panel-actions">
+          <a class="btn btn--outline btn--telegram-contact" href="https://t.me/moberg_87" target="_blank" rel="noopener noreferrer"><img class="btn__icon btn__icon--default" src="./src/assets/svg/ui/telegram.svg" alt="" width="20" height="20"><img class="btn__icon btn__icon--hover" src="./src/assets/svg/ui/telegram-hover.svg" alt="" width="20" height="20">Телеграм</a>
+          <a class="btn btn--primary" href="./src/assets/docs/Barbarov-Anton-CV.pdf?v=20261012" target="_blank" rel="noopener noreferrer">
           Смотреть CV
         </a>
+        </div>
       </aside>
 
       <!-- CENTER — only scrollable column -->
@@ -181,7 +184,29 @@
 
           <section class="section" id="cases" aria-label="Кейсы">
             <div class="cases">
-              <!-- Case 1 -->
+              <a class="case-card" href="./case-calculator.html" aria-label="Открыть кейс: Кредитный калькулятор для фермеров">
+                <div class="case-card__cover case-card__cover--light">
+                  <video class="case-card__cover-video" src="./src/assets/video/cases/calculator-macbook.mp4" poster="./src/assets/img/cases/calculator/macbook-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Кредитный калькулятор на MacBook"></video>
+                </div>
+                <div class="case-card__body">
+                  <div class="case-card__head">
+                    <div class="badges">
+                      <span class="badge">B2B</span>
+                      <span class="badge">Fintech</span>
+                      <span class="badge">Web</span>
+                      <span class="badge">Mobile</span>
+                    </div>
+                    <h2 class="case-card__title">Кредитный калькулятор для фермеров</h2>
+                  </div>
+                  <dl class="case-card__meta">
+                    <div>
+                      <dt>Главный результат</dt>
+                      <dd>Повысил конверсию в заявку на 8%</dd>
+                    </div>
+                  </dl>
+                </div>
+              </a>
+
               <a class="case-card" href="./case-01.html" aria-label="Открыть кейс: Финтех продукт для фермеров">
                 <div class="case-card__cover case-card__cover--phone">
                   <video
@@ -221,7 +246,31 @@
                 </div>
               </a>
 
-              <!-- Case 2 -->
+              <a class="case-card portfolio-products__card" href="./products/" aria-label="Открыть кейс: AI development проекты">
+                  <div class="case-card__cover case-card__cover--dark portfolio-products__cover" aria-hidden="true">
+                    <video class="case-card__cover-video" data-src="./products/media/sorter-screencast.mp4" poster="./products/media/sorter-screencast-poster.jpg" muted playsinline loop preload="none"></video>
+                  </div>
+                  <div class="case-card__body">
+                    <div class="case-card__head">
+                      <div class="badges">
+                        <span class="badge">Product Design</span>
+                        <span class="badge">Codex</span>
+                      </div>
+                      <h2 class="case-card__title">AI development проекты</h2>
+                    </div>
+                    <dl class="case-card__meta">
+                      <div>
+                        <dt>Период работы</dt>
+                        <dd>2026</dd>
+                      </div>
+                      <div>
+                        <dt>Главный результат</dt>
+                        <dd>6 продуктов за один месяц</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </a>
+
               <a
                 class="case-card"
                 href="./case-03.html"
@@ -264,44 +313,6 @@
                 </div>
               </a>
 
-              <!-- Case 3 -->
-              <a class="case-card" href="./case-02.html" aria-label="Открыть кейс: Дизайн-система поле.рф">
-                <div class="case-card__cover case-card__cover--light">
-                  <video
-                    class="case-card__cover-video"
-                    src="./src/assets/video/cases/case-02-cover-experiment.mp4?v=2"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="auto"
-                    aria-label="Дизайн-система поле.рф"
-                  ></video>
-                </div>
-                <div class="case-card__body">
-                  <div class="case-card__head">
-                    <div class="badges">
-                      <span class="badge">Design system</span>
-                      <span class="badge">Tokens</span>
-                      <span class="badge">Web</span>
-                      <span class="badge">Mobile</span>
-                    </div>
-                    <h2 class="case-card__title">Дизайн<span class="type-sign">-</span>система поле.рф</h2>
-                  </div>
-                  <dl class="case-card__meta">
-                    <div>
-                      <dt>Период работы</dt>
-                      <dd>2024 — 2026</dd>
-                    </div>
-                    <div>
-                      <dt>Главный результат</dt>
-                      <dd>За 2 года разработал 30+ компонентов и 2500+ токенов</dd>
-                    </div>
-                  </dl>
-                </div>
-              </a>
-
-              <!-- Case 4 -->
               <a
                 class="case-card"
                 href="./case-04.html"
@@ -340,38 +351,44 @@
                   </dl>
                 </div>
               </a>
-            </div>
 
-            <section class="portfolio-products" id="products" aria-labelledby="products-title">
-              <h2 class="section__title section__title--old-cases" id="products-title">AI Development</h2>
-              <div class="cases">
-                <a class="case-card portfolio-products__card" href="./products/" target="_blank" rel="noopener noreferrer" aria-label="Мои продукты — открыть в новой вкладке">
-                  <div class="case-card__cover portfolio-products__cover" aria-hidden="true">
-                    <video class="case-card__cover-video" data-src="./products/media/sorter-screencast.mp4" poster="./products/media/sorter-screencast-poster.jpg" muted playsinline loop preload="none"></video>
-                  </div>
-                  <div class="case-card__body">
-                    <div class="case-card__head">
-                      <div class="badges">
-                        <span class="badge">Product Design</span>
-                        <span class="badge">Codex</span>
-                      </div>
-                      <h3 class="case-card__title">Придумал. Спроектировал. Собрал.</h3>
+              <a class="case-card" href="./case-02.html" aria-label="Открыть кейс: Дизайн-система поле.рф">
+                <div class="case-card__cover case-card__cover--light">
+                  <video
+                    class="case-card__cover-video"
+                    src="./src/assets/video/cases/case-02-cover-experiment.mp4?v=2"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-label="Дизайн-система поле.рф"
+                  ></video>
+                </div>
+                <div class="case-card__body">
+                  <div class="case-card__head">
+                    <div class="badges">
+                      <span class="badge">Design system</span>
+                      <span class="badge">Tokens</span>
+                      <span class="badge">Web</span>
+                      <span class="badge">Mobile</span>
                     </div>
-                    <dl class="case-card__meta">
-                      <div>
-                        <dt>Период работы</dt>
-                        <dd>2026</dd>
-                      </div>
-                      <div>
-                        <dt>Главный результат</dt>
-                        <dd>6 продуктов за один месяц</dd>
-                      </div>
-                    </dl>
+                    <h2 class="case-card__title">Дизайн<span class="type-sign">-</span>система поле.рф</h2>
                   </div>
-                </a>
-              </div>
-            </section>
+                  <dl class="case-card__meta">
+                    <div>
+                      <dt>Период работы</dt>
+                      <dd>2024 — 2026</dd>
+                    </div>
+                    <div>
+                      <dt>Главный результат</dt>
+                      <dd>За 2 года разработал 30+ компонентов и 2500+ токенов</dd>
+                    </div>
+                  </dl>
+                </div>
+              </a>
 
+            </div>
 
             <h2 class="section__title section__title--old-cases" id="old-cases-title">Кейсы 2021<span class="type-sign">-</span>2023</h2>
             <div class="mini-cases mini-cases--with-title" id="old-cases">
@@ -428,6 +445,56 @@
                 >
                 <span class="mini-case__year">2023</span>
               </a>
+            </div>
+          </section>
+
+          <section class="section" id="technical-stack" aria-labelledby="technical-stack-title">
+            <h2 class="section__title" id="technical-stack-title">Технический стек</h2>
+            <div class="stack-grid stack-grid--tools">
+              <article class="stack-card">
+                <div class="stack-card__heading"><h3 class="stack-card__title">Продуктовый дизайн</h3></div>
+                <div class="stack-card__tags">
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD/adobe%20setup.svg" alt="" width="24" height="24" loading="lazy">Adobe Setup</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD/confluence.svg" alt="" width="24" height="24" loading="lazy">Confluence</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD/Figma.svg" alt="" width="24" height="24" loading="lazy">Figma</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD/jira.svg" alt="" width="24" height="24" loading="lazy">Jira</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD/Logo_Yandex%20Tracker.svg" alt="" width="24" height="24" loading="lazy">Yandex Tracker</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD/trello.svg" alt="" width="24" height="24" loading="lazy">Trello</span>
+                </div>
+              </article>
+              <article class="stack-card">
+                <div class="stack-card__heading"><h3 class="stack-card__title">UX исследования</h3></div>
+                <div class="stack-card__tags">
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/UX%20%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F/Figma.png" alt="" width="24" height="24" loading="lazy">Figma</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/UX%20%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F/name%3Dpathway_icon%201.png" alt="" width="24" height="24" loading="lazy">Pathway</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/UX%20%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F/yandex%20metrica.png" alt="" width="24" height="24" loading="lazy">Yandex Metrica</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/UX%20%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F/yandex%20telemost.png" alt="" width="24" height="24" loading="lazy">Yandex Telemost</span>
+                </div>
+              </article>
+              <article class="stack-card">
+                <div class="stack-card__heading"><h3 class="stack-card__title">Нейросети</h3></div>
+                <div class="stack-card__tags">
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B8/Alice%20AI.svg" alt="" width="24" height="24" loading="lazy">Alice AI</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B8/claudecode.svg" alt="" width="24" height="24" loading="lazy">Claude Code</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B8/codex.svg" alt="" width="24" height="24" loading="lazy">Codex</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B8/Figma%20Weave.svg" alt="" width="24" height="24" loading="lazy">Figma Weave</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B8/gemini.svg" alt="" width="24" height="24" loading="lazy">Gemini</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B8/grok%20build.svg" alt="" width="24" height="24" loading="lazy">Grok Build</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B8/krea.svg" alt="" width="24" height="24" loading="lazy">Krea</span>
+                </div>
+              </article>
+              <article class="stack-card">
+                <div class="stack-card__heading"><h3 class="stack-card__title">Разработка</h3></div>
+                <div class="stack-card__tags">
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%91%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3/github.svg" alt="" width="24" height="24" loading="lazy">GitHub</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%91%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3/kibo%20ui.svg" alt="" width="24" height="24" loading="lazy">Kibo UI</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%91%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3/kokonut%20ui.svg" alt="" width="24" height="24" loading="lazy">Kokonut UI</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%91%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3/mcp.svg" alt="" width="24" height="24" loading="lazy">MCP</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%91%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3/shadcn.svg" alt="" width="24" height="24" loading="lazy">shadcn</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%91%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3/v0%201.svg" alt="" width="24" height="24" loading="lazy">v0</span>
+                  <span class="badge badge--stack"><img class="badge__icon" src="./src/assets/img/stack/tools/%D0%91%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3/vercel.svg" alt="" width="24" height="24" loading="lazy">Vercel</span>
+                </div>
+              </article>
             </div>
           </section>
 
@@ -793,16 +860,19 @@
           </div>
           <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
             <a class="mobile-menu__link js-nav-link is-active" href="#hero-title">Последние кейсы</a>
-            <a class="mobile-menu__link js-nav-link" href="#products-title">AI Development</a>
             <a class="mobile-menu__link js-nav-link" href="#old-cases-title">Ранние кейсы</a>
+            <a class="mobile-menu__link js-nav-link" href="#technical-stack-title">Технический стек</a>
             <a class="mobile-menu__link js-nav-link" href="#stack-title">Экспертиза</a>
             <a class="mobile-menu__link js-nav-link" href="#contact">Контакты</a>
           </nav>
         </div>
         <div class="mobile-menu__footer">
+          <div class="panel-actions">
+          <a class="btn btn--outline btn--telegram-contact" href="https://t.me/moberg_87" target="_blank" rel="noopener noreferrer"><img class="btn__icon btn__icon--default" src="./src/assets/svg/ui/telegram.svg" alt="" width="20" height="20"><img class="btn__icon btn__icon--hover" src="./src/assets/svg/ui/telegram-hover.svg" alt="" width="20" height="20">Телеграм</a>
           <a class="btn btn--primary mobile-menu__cv" href="./src/assets/docs/Barbarov-Anton-CV.pdf?v=20261012" target="_blank" rel="noopener noreferrer">
             Смотреть CV
           </a>
+        </div>
           <p class="clock mobile-menu__clock mobile-menu__clock--bottom" id="clock-menu-bottom">
             GMT +3, --:--
           </p>
@@ -1065,6 +1135,6 @@
         }
       })();
     </script>
-    <script src="./src/js/main.js?v=20260811-10" type="module"></script>
+    <script src="./src/js/main.js?v=20261217-2" type="module"></script>
   </body>
 </html>

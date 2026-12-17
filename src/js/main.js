@@ -614,15 +614,17 @@ for (const link of navLinks) {
 
 if (productsCover && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const video = productsCover.querySelector("video");
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < 0.3) {
-      video.pause();
-      return;
-    }
-    if (!video.hasAttribute("src")) video.src = video.dataset.src;
-    video.play().catch(() => {});
-  }, { threshold: 0.3 });
-  observer.observe(productsCover);
+  if (video instanceof HTMLVideoElement) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.3) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute("src")) video.src = video.dataset.src;
+      video.play().catch(() => {});
+    }, { threshold: 0.3 });
+    observer.observe(productsCover);
+  }
 }
 
 for (const scrollTopTrigger of scrollTopTriggers) {
