@@ -19,7 +19,7 @@
     />
     <link rel="stylesheet" href="./src/styles/tokens.css?v=20261217-7" />
     <link rel="stylesheet" href="./src/styles/components.css?v=20261217-4" />
-    <link rel="stylesheet" href="./src/styles/main.css?v=20261217-8" />
+    <link rel="stylesheet" href="./src/styles/main.css?v=20261218-1" />
   </head>
   <body>
     <div class="app">
@@ -211,13 +211,14 @@
                 <div class="case-card__cover case-card__cover--phone">
                   <video
                     class="case-card__cover-video"
-                    src="./src/assets/video/cases/case-01-cover-experiment.mp4?v=5"
+                    src="./src/assets/video/cases/case-01-cover-studio-display.mp4?v=2"
+                    poster="./src/assets/img/cases/case-01-cover-studio-display.jpg?v=2"
                     autoplay
                     muted
                     loop
                     playsinline
                     preload="auto"
-                    aria-label="Мокап финтех-приложения"
+                    aria-label="Финтех-продукт на экране Studio Display"
                   ></video>
                 </div>
                 <div class="case-card__body">
@@ -247,7 +248,7 @@
                 </div>
               </a>
 
-              <a class="case-card portfolio-products__card" href="./products/" aria-label="Открыть кейс: AI development проекты">
+              <a class="case-card portfolio-products__card" href="./products/" target="_blank" rel="noopener noreferrer" aria-label="Открыть кейс: AI development проекты — в новой вкладке">
                   <div class="case-card__cover case-card__cover--dark portfolio-products__cover" aria-hidden="true">
                     <video class="case-card__cover-video" data-src="./products/media/sorter-screencast.mp4" poster="./products/media/sorter-screencast-poster.jpg" muted playsinline loop preload="none"></video>
                   </div>
@@ -272,49 +273,6 @@
                     </dl>
                   </div>
                 </a>
-
-              <a
-                class="case-card"
-                href="./case-03.html"
-                aria-label="Открыть кейс: Редизайн системы регистрации платформы поле.рф"
-              >
-                <div class="case-card__cover case-card__cover--light">
-                  <video
-                    class="case-card__cover-video"
-                    src="./src/assets/video/cases/case-03-cover-experiment.mp4?v=2"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="auto"
-                    aria-label="Редизайн регистрации поле.рф"
-                  ></video>
-                </div>
-                <div class="case-card__body">
-                  <div class="case-card__head">
-                    <div class="badges">
-                      <span class="badge">Продуктовая логика</span>
-                      <span class="badge">UX-исследования</span>
-                      <span class="badge">B2B</span>
-                      <span class="badge">Веб</span>
-                      <span class="badge">Мобильный</span>
-                    </div>
-                    <h2 class="case-card__title">
-                      Редизайн системы регистрации платформы поле.рф
-                    </h2>
-                  </div>
-                  <dl class="case-card__meta">
-                    <div>
-                      <dt>Период работы</dt>
-                      <dd>2024, 2026</dd>
-                    </div>
-                    <div>
-                      <dt>Главный результат</dt>
-                      <dd>+11% к конверсии в регистрацию</dd>
-                    </div>
-                  </dl>
-                </div>
-              </a>
 
               <a
                 class="case-card"
@@ -356,18 +314,59 @@
                 </div>
               </a>
 
+              <a
+                class="case-card"
+                href="./case-03.html"
+                aria-label="Открыть кейс: Редизайн системы регистрации платформы поле.рф"
+              >
+                <div class="case-card__cover case-card__cover--light case-card__cover--static">
+                  <img
+                    class="case-card__cover-img"
+                    src="./src/assets/img/cases/case-03-cover-static.png"
+                    alt="Редизайн регистрации поле.рф: экран успешного создания аккаунта"
+                    width="3784"
+                    height="1680"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="case-card__body">
+                  <div class="case-card__head">
+                    <div class="badges">
+                      <span class="badge">Продуктовая логика</span>
+                      <span class="badge">UX-исследования</span>
+                      <span class="badge">B2B</span>
+                      <span class="badge">Веб</span>
+                      <span class="badge">Мобильный</span>
+                    </div>
+                    <h2 class="case-card__title">
+                      Редизайн системы регистрации платформы поле.рф
+                    </h2>
+                  </div>
+                  <dl class="case-card__meta">
+                    <div>
+                      <dt>Период работы</dt>
+                      <dd>2024, 2026</dd>
+                    </div>
+                    <div>
+                      <dt>Главный результат</dt>
+                      <dd>+11% к конверсии в регистрацию</dd>
+                    </div>
+                  </dl>
+                </div>
+              </a>
+
               <a class="case-card" href="./case-02.html" aria-label="Открыть кейс: Дизайн-система поле.рф">
-                <div class="case-card__cover case-card__cover--light">
-                  <video
-                    class="case-card__cover-video"
-                    src="./src/assets/video/cases/case-02-cover-experiment.mp4?v=2"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="auto"
-                    aria-label="Дизайн-система поле.рф"
-                  ></video>
+                <div class="case-card__cover case-card__cover--light case-card__cover--static">
+                  <img
+                    class="case-card__cover-img"
+                    src="./src/assets/img/cases/case-02-cover-static.png"
+                    alt="Дизайн-система поле.рф: цветовые токены и компоненты интерфейса"
+                    width="1554"
+                    height="690"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <div class="case-card__body">
                   <div class="case-card__head">
@@ -508,7 +507,7 @@
             <div class="stack-grid">
               <article class="stack-card">
                 <div class="stack-card__heading">
-                  <span class="stack-card__dot stack-card__dot--product" aria-hidden="true"></span>
+
                   <h3 class="stack-card__title">Продуктовый дизайн</h3>
                 </div>
                 <div class="stack-card__tags">
@@ -522,7 +521,7 @@
 
               <article class="stack-card">
                 <div class="stack-card__heading">
-                  <span class="stack-card__dot stack-card__dot--research" aria-hidden="true"></span>
+
                   <h3 class="stack-card__title">Эксперименты и AI</h3>
                 </div>
                 <div class="stack-card__tags">
@@ -536,7 +535,7 @@
 
               <article class="stack-card">
                 <div class="stack-card__heading">
-                  <span class="stack-card__dot stack-card__dot--3d" aria-hidden="true"></span>
+
                   <h3 class="stack-card__title">Бизнес и результат</h3>
                 </div>
                 <div class="stack-card__tags">
@@ -550,7 +549,7 @@
 
               <article class="stack-card">
                 <div class="stack-card__heading">
-                  <span class="stack-card__dot stack-card__dot--ai" aria-hidden="true"></span>
+
                   <h3 class="stack-card__title">Командная работа</h3>
                 </div>
                 <div class="stack-card__tags">

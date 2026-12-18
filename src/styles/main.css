@@ -1868,30 +1868,6 @@ img {
   width: 100%;
 }
 
-.stack-card__dot {
-  display: block;
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.stack-card__dot--product {
-  background: #e55457;
-}
-
-.stack-card__dot--research {
-  background: #7b5cdd;
-}
-
-.stack-card__dot--3d {
-  background: #5577e5;
-}
-
-.stack-card__dot--ai {
-  background: #f3af42;
-}
-
 .stack-card__title {
   margin: 0;
   font-family: var(--font-family);
@@ -2878,5 +2854,26 @@ img {
     height: 100%;
     object-fit: cover;
     object-position: center;
+  }
+}
+
+/* Static case artwork stays fully visible on mobile. */
+@media (max-width: 768px) {
+  .case-card__cover--static,
+  .case-cover--static {
+    aspect-ratio: 944 / 419;
+    min-height: 0;
+  }
+
+  .case-card__cover--static .case-card__cover-img,
+  .case-cover--static .case-cover__img {
+    object-fit: contain;
+    transform: none;
+  }
+
+  .case-cover--static .case-cover__img {
+    position: static;
+    width: 100%;
+    height: auto;
   }
 }
